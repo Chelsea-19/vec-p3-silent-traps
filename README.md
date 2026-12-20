@@ -12,6 +12,8 @@ In Phase 3 (P3), each team only gets **2 official submissions per test subtask a
 
 `vec_trap_check.py` catches **four specific VEC score-killers** locally in seconds using streaming `h5py` (`<200 MB` RAM, zero competition data bundled):
 
+![vec-p3-silent-traps Diagnostic Architecture](./docs/assets/architecture.svg)
+
 ---
 
 ## The Four Silent Traps Covered

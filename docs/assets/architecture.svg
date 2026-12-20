@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" width="1180" height="540" role="img" aria-label="vec-p3-silent-traps Diagnostic Architecture">
+  <defs>
+    <marker id="vec-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="vec-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <style>
+      .lab-h { font-family: Cambria, Georgia, serif; fill: #1E293B; }
+      .lab-b { font-family: "Segoe UI", sans-serif; fill: #1E293B; }
+      .lab-m { font-family: "Segoe UI", sans-serif; fill: #475569; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+  <!-- Cryosectional Lab-Instrument Panel Canvas -->
+  <rect x="2" y="2" width="1176" height="536" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1176" height="62" rx="10" fill="#1E293B"/>
+  <rect x="2" y="50" width="1176" height="14" fill="#1E293B"/>
+  <text x="26" y="29" font-family="Cambria, Georgia, serif" font-size="19.5" font-weight="700" fill="#F8FAFC">vec-p3-silent-traps: Streaming h5py Pre-Submission Diagnostic Instrument</text>
+  <text x="26" y="49" font-family="'Segoe UI', sans-serif" font-size="12" fill="#BAE6FD">Virtual Embryo Challenge (NeurIPS 2026) Phase 3 audit (&lt;200 MB RAM, read-only, protects 2 final submission slots)</text>
+
+  <!-- Left Intake Column -->
+  <rect x="22" y="84" width="234" height="432" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+  <rect x="22" y="84" width="234" height="28" rx="8" fill="#E2E8F0"/>
+  <rect x="22" y="102" width="234" height="10" fill="#E2E8F0"/>
+  <text x="36" y="103" class="lab-h" font-size="12.5" font-weight="700">1. Streaming Intake</text>
+
+  <text x="36" y="132" class="mono" font-size="11" font-weight="700" fill="#0E7490">vec_trap_check.py</text>
+  <text x="36" y="150" class="lab-m" font-size="10">Read-only streaming h5py</text>
+  <text x="36" y="166" class="lab-m" font-size="10">Peak RAM &lt; 200 MB</text>
+  <text x="36" y="182" class="lab-m" font-size="10">Zero competition data bundled</text>
+
+  <rect x="36" y="198" width="206" height="136" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="46" y="216" class="lab-b" font-size="10.5" font-weight="700">CLI Contract Flags</text>
+  <text x="46" y="235" class="mono" font-size="9.5" fill="#1E293B">--board T1|T2|T3:*</text>
+  <text x="46" y="253" class="mono" font-size="9.5" fill="#475569">--ref reference.h5ad</text>
+  <text x="46" y="271" class="mono" font-size="9.5" fill="#475569">--panel genes.txt</text>
+  <text x="46" y="289" class="mono" font-size="9.5" fill="#475569">--val-true ko_true.h5ad</text>
+  <text x="46" y="314" class="mono" font-size="9" fill="#0E7490">9 supported P3/val boards</text>
+
+  <rect x="36" y="350" width="206" height="148" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="46" y="370" class="lab-b" font-size="10.5" font-weight="700" fill="#0E7490">Why Format Checks Fail</text>
+  <text x="46" y="388" class="lab-m" font-size="9.5">Standard checks only verify:</text>
+  <text x="46" y="405" class="mono" font-size="9.5" fill="#334155">- matrix shape &amp; gene names</text>
+  <text x="46" y="421" class="mono" font-size="9.5" fill="#334155">- non-negativity</text>
+  <text x="46" y="444" class="lab-m" font-size="9.5">Silent structural traps pass</text>
+  <text x="46" y="460" class="lab-m" font-size="9.5">format checks while costing</text>
+  <text x="46" y="476" class="mono" font-size="9.5" font-weight="700" fill="#B93838">10-30+ leaderboard points</text>
+
+  <!-- Center 2x2 Scientific Micro-Diagnostic Grid -->
+  <!-- Trap 1: Cryosection Z-Ordering -->
+  <rect x="284" y="84" width="318" height="208" rx="8" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.5"/>
+  <text x="298" y="106" class="lab-h" font-size="12" font-weight="700" fill="#0E7490">Trap 1: Cryosection Z-Ordering (T2/T3)</text>
+  <text x="298" y="123" class="lab-m" font-size="10">Prefix slice [:k] truncates one anatomical half</text>
+  <!-- Mini 3D Embryo Stack Schematic -->
+  <rect x="298" y="136" width="136" height="84" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <ellipse cx="366" cy="178" rx="44" ry="26" fill="#CCFBF1" stroke="#0E7490" stroke-width="1.3"/>
+  <path d="M 322 178 A 44 26 0 0 1 410 178 Z" fill="#FECACA" stroke="#B93838" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="312" y1="178" x2="420" y2="178" stroke="#B93838" stroke-width="1.4"/>
+  <text x="366" y="164" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#991B1B">TRUNCATED [:k]</text>
+  <text x="366" y="213" text-anchor="middle" class="mono" font-size="8.5" fill="#0E7490">16^3 voxel Dice</text>
+  <text x="446" y="156" class="mono" font-size="9.5" font-weight="700" fill="#B93838">|lag-1 r| &gt; 0.90</text>
+  <text x="446" y="176" class="lab-m" font-size="9.5">Uniform: Dice 0.926</text>
+  <text x="446" y="193" class="lab-m" font-size="9.5">Sliced:  Dice 0.570</text>
+  <text x="446" y="212" class="mono" font-size="9" fill="#0E7490">SO(3) 24-rot check</text>
+  <text x="298" y="274" class="mono" font-size="9.5" fill="#334155">Code: SPATIALLY_SORTED_ROWS / LOW_DICE</text>
+
+  <!-- Trap 2: FOV & Lumen-RBC Dilution -->
+  <rect x="618" y="84" width="318" height="208" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="632" y="106" class="lab-h" font-size="12" font-weight="700" fill="#92400E">Trap 2: FOV &amp; Lumen-RBC Dilution (T1/T2)</text>
+  <text x="632" y="123" class="lab-m" font-size="10">scRNA captures RBCs washed out in 3D MERFISH</text>
+  <!-- Mini Paired Bar Chart -->
+  <rect x="632" y="136" width="290" height="114" rx="5" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="644" y="155" class="mono" font-size="9.5" font-weight="700" fill="#1E293B">Lumen Blood (Hba-a1/Hbb-bh1)</text>
+  <rect x="644" y="162" width="150" height="12" rx="2" fill="#B93838"/><text x="800" y="172" class="mono" font-size="9" fill="#991B1B">scRNA 15.3%</text>
+  <rect x="644" y="178" width="6" height="12" rx="1" fill="#0E7490"/><text x="656" y="188" class="mono" font-size="9" fill="#0E7490">MERFISH ~0% (washout)</text>
+  <text x="644" y="210" class="mono" font-size="9.5" font-weight="700" fill="#1E293B">Cardiomyocyte FOV Shift</text>
+  <rect x="644" y="217" width="120" height="11" rx="2" fill="#15803D"/><text x="770" y="226" class="mono" font-size="9" fill="#15803D">30% -&gt; 15% wide slab</text>
+  <text x="632" y="274" class="mono" font-size="9.5" fill="#334155">Audits 4 canonical marker modules</text>
+
+  <!-- Trap 3: Task-3 severity_slope Cliff -->
+  <rect x="284" y="308" width="318" height="208" rx="8" fill="#FFFFFF" stroke="#B93838" stroke-width="1.5"/>
+  <text x="298" y="330" class="lab-h" font-size="12" font-weight="700" fill="#B93838">Trap 3: Task-3 severity_slope Cliff (T3)</text>
+  <text x="298" y="347" class="lab-m" font-size="10">25% of Task 3 score drops sharply at R^2 &lt;= 0.01</text>
+  <!-- Mini Discontinuous Cliff Curve -->
+  <rect x="298" y="360" width="290" height="114" rx="5" fill="#FEF2F2" stroke="#FECACA"/>
+  <line x1="324" y1="456" x2="570" y2="456" stroke="#64748B" stroke-width="1"/>
+  <line x1="324" y1="374" x2="324" y2="456" stroke="#64748B" stroke-width="1"/>
+  <!-- Floor segment at 50.0 -->
+  <line x1="324" y1="448" x2="394" y2="448" stroke="#B93838" stroke-width="2.2"/>
+  <line x1="394" y1="448" x2="394" y2="404" stroke="#B93838" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <path d="M 394 404 Q 460 384 562 376" fill="none" stroke="#15803D" stroke-width="2.2"/>
+  <text x="330" y="441" class="mono" font-size="8.5" font-weight="700" fill="#991B1B">50.0 floor (-6.9078)</text>
+  <text x="412" y="422" class="mono" font-size="9" font-weight="700" fill="#1E293B">R^2 = 0.01 cliff</text>
+  <text x="298" y="498" class="mono" font-size="9.5" fill="#334155">Checks n_de_genes, beta, std_ratio, R^2</text>
+
+  <!-- Trap 4: Bounds, Dups & 10k Simplex -->
+  <rect x="618" y="308" width="318" height="208" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="632" y="330" class="lab-h" font-size="12" font-weight="700">Trap 4: Bounds, Dups &amp; 10k Simplex</text>
+  <text x="632" y="347" class="lab-m" font-size="10">Enforces P3 board limits &amp; library scaling</text>
+  <rect x="632" y="360" width="290" height="114" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="644" y="382" class="mono" font-size="9.5" font-weight="700" fill="#1E293B">T2:heart:test_extrap [500, 25179]</text>
+  <rect x="644" y="390" width="244" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="676" y="390" width="160" height="10" rx="3" fill="#15803D"/>
+  <text x="644" y="422" class="mono" font-size="9.5" fill="#334155">Duplicate 3D coords -&gt; 15-NN MMD bias</text>
+  <text x="644" y="444" class="mono" font-size="9.5" font-weight="700" fill="#0E7490">expm1(X).sum(axis=1) == 10,000</text>
+  <text x="644" y="462" class="lab-m" font-size="9">Protects p=0.5 variogram_score scale</text>
+  <text x="632" y="498" class="mono" font-size="9.5" fill="#334155">Synthetic demo: pytest 4/4 passing</text>
+
+  <!-- Right Output Column -->
+  <rect x="962" y="84" width="194" height="432" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6"/>
+  <rect x="962" y="84" width="194" height="28" rx="8" fill="#DCFCE7"/>
+  <rect x="962" y="102" width="194" height="10" fill="#DCFCE7"/>
+  <text x="976" y="103" class="lab-h" font-size="12.5" font-weight="700" fill="#15803D">3. CI &amp; Upload Gate</text>
+
+  <text x="976" y="136" class="mono" font-size="10.5" font-weight="700" fill="#1E293B">--json-out report.json</text>
+  <text x="976" y="156" class="lab-m" font-size="10">SHA-256 + geometry_3d</text>
+  <text x="976" y="173" class="lab-m" font-size="10">+ lineage_fov + t3_slope</text>
+
+  <rect x="976" y="196" width="166" height="90" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4"/>
+  <text x="990" y="218" class="mono" font-size="11.5" font-weight="700" fill="#15803D">PASS / WARN</text>
+  <text x="990" y="238" class="mono" font-size="10" fill="#166534">exit code = 0</text>
+  <text x="990" y="258" class="lab-m" font-size="9.5">Safe to spend 1 of 2</text>
+  <text x="990" y="274" class="lab-m" font-size="9.5">official P3 submissions</text>
+
+  <rect x="976" y="304" width="166" height="90" rx="6" fill="#FEF2F2" stroke="#B93838" stroke-width="1.4"/>
+  <text x="990" y="326" class="mono" font-size="11.5" font-weight="700" fill="#B93838">FAIL (error &gt; 0)</text>
+  <text x="990" y="346" class="mono" font-size="10" fill="#991B1B">exit code = 1</text>
+  <text x="990" y="366" class="lab-m" font-size="9.5">Blocks upload before</text>
+  <text x="990" y="382" class="lab-m" font-size="9.5">wasting a P3 slot</text>
+
+  <text x="976" y="424" class="lab-b" font-size="10.5" font-weight="700">Verified on Synthetic</text>
+  <text x="976" y="442" class="mono" font-size="9.5" fill="#B93838">bad_zslice -&gt; FAIL (1)</text>
+  <text x="976" y="459" class="mono" font-size="9.5" fill="#15803D">good_uniform -&gt; PASS (0)</text>
+
+  <!-- Arrows -->
+  <line x1="256" y1="188" x2="280" y2="188" stroke="#1E293B" stroke-width="1.8" marker-end="url(#vec-arr)"/>
+  <line x1="256" y1="412" x2="280" y2="412" stroke="#1E293B" stroke-width="1.8" marker-end="url(#vec-arr)"/>
+  <line x1="936" y1="188" x2="958" y2="188" stroke="#15803D" stroke-width="1.8" marker-end="url(#vec-arr-green)"/>
+  <line x1="936" y1="412" x2="958" y2="412" stroke="#15803D" stroke-width="1.8" marker-end="url(#vec-arr-green)"/>
+</svg>
