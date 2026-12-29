@@ -1,0 +1,86 @@
+{
+  "scope": "invented data; local dry-run; no official target/count verification; spatial data intentionally dropped by VCC. Not a server comparison.",
+  "vcc_cli_version": "0.3.0",
+  "cases": [
+    {
+      "case": "clean",
+      "full_status": "PASS",
+      "full_codes": [],
+      "vcc_exit": 0,
+      "vcc_stdout": "{\"input\": \"<fixture>/clean.h5ad\", \"output\": null, \"n_cells\": 12, \"nnz\": 96, \"n_genes\": 8, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 12}, \"verified_targets\": false, \"dropped\": [\"obsm[spatial]\"], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": [\"Target labels were NOT verified against the official perturbation list (--no-verify-targets). A wrong label vocabulary will score as all-missing.\"]}",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]"
+    },
+    {
+      "case": "fractional",
+      "full_status": "FAIL",
+      "full_codes": [
+        "NONINTEGER_COUNTS"
+      ],
+      "vcc_exit": 1,
+      "vcc_stdout": "",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]\n{\"error\": \"Submission values are FRACTIONAL, but submissions must be RAW INTEGER COUNTS.\\nScoring runs in counts space against counts ground truth and rejects a fractional matrix declared as counts.\\nThe usual cause is submitting log-normalized data \\u2014 if so, submit the raw count matrix (e.g. adata.raw, or the layer you normalized from).\\nIf your model emits continuous values, round them to whole counts before prepping.\"}"
+    },
+    {
+      "case": "negative",
+      "full_status": "FAIL",
+      "full_codes": [
+        "NEGATIVE_X"
+      ],
+      "vcc_exit": 1,
+      "vcc_stdout": "",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]\n{\"error\": \"Submission contains NEGATIVE values, but counts must be non-negative.\\nScoring rejects a negative matrix outright (cell_eval2 `validate_input_type`).\\nClip or drop the negative predictions before prepping.\"}"
+    },
+    {
+      "case": "nonfinite",
+      "full_status": "FAIL",
+      "full_codes": [
+        "NONFINITE_X"
+      ],
+      "vcc_exit": 1,
+      "vcc_stdout": "",
+      "vcc_stderr": "{\"error\": \"Prediction matrix contains 1 non-finite value(s): 1 NaN, 0 inf.\\nFirst affected cell row(s): 0.\\nEvery metric computed over those cells would be meaningless, so this is refused before upload. Check the model output for divide-by-zero or an un-masked missing value.\"}"
+    },
+    {
+      "case": "empty_row",
+      "full_status": "FAIL",
+      "full_codes": [
+        "EMPTY_ROWS"
+      ],
+      "vcc_exit": 0,
+      "vcc_stdout": "{\"input\": \"<fixture>/empty_row.h5ad\", \"output\": null, \"n_cells\": 12, \"nnz\": 88, \"n_genes\": 8, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 12}, \"verified_targets\": false, \"dropped\": [\"obsm[spatial]\"], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": [\"Target labels were NOT verified against the official perturbation list (--no-verify-targets). A wrong label vocabulary will score as all-missing.\"]}",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]"
+    },
+    {
+      "case": "coordinate_duplicate",
+      "full_status": "FAIL",
+      "full_codes": [
+        "SPATIAL_BINDING_MISMATCH",
+        "DUPLICATE_COORDINATES"
+      ],
+      "vcc_exit": 0,
+      "vcc_stdout": "{\"input\": \"<fixture>/coordinate_duplicate.h5ad\", \"output\": null, \"n_cells\": 12, \"nnz\": 96, \"n_genes\": 8, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 12}, \"verified_targets\": false, \"dropped\": [\"obsm[spatial]\"], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": [\"Target labels were NOT verified against the official perturbation list (--no-verify-targets). A wrong label vocabulary will score as all-missing.\"]}",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]"
+    },
+    {
+      "case": "coordinate_swap",
+      "full_status": "FAIL",
+      "full_codes": [
+        "SPATIAL_BINDING_MISMATCH"
+      ],
+      "vcc_exit": 0,
+      "vcc_stdout": "{\"input\": \"<fixture>/coordinate_swap.h5ad\", \"output\": null, \"n_cells\": 12, \"nnz\": 96, \"n_genes\": 8, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 12}, \"verified_targets\": false, \"dropped\": [\"obsm[spatial]\"], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": [\"Target labels were NOT verified against the official perturbation list (--no-verify-targets). A wrong label vocabulary will score as all-missing.\"]}",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]"
+    },
+    {
+      "case": "observation_order",
+      "full_status": "FAIL",
+      "full_codes": [
+        "OBS_ORDER_MISMATCH",
+        "SPATIAL_BINDING_MISMATCH"
+      ],
+      "vcc_exit": 0,
+      "vcc_stdout": "{\"input\": \"<fixture>/observation_order.h5ad\", \"output\": null, \"n_cells\": 12, \"nnz\": 96, \"n_genes\": 8, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 12}, \"verified_targets\": false, \"dropped\": [\"obsm[spatial]\"], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": [\"Target labels were NOT verified against the official perturbation list (--no-verify-targets). A wrong label vocabulary will score as all-missing.\"]}",
+      "vcc_stderr": "Dropping (not carried into the .vcc): obsm[spatial]"
+    }
+  ]
+}

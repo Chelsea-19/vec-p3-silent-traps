@@ -1,5 +1,4 @@
 name: CI
-
 on:
   push:
     branches: [main]
@@ -11,21 +10,28 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
           cache: "pip"
-      - name: Install dependencies
+      - name: Install package and tests
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install ".[test]"
       - name: Run unit tests
-        run: python -m pytest -v
-      - name: Verify synthetic walkthrough and CLI entrypoint
+        run: python -m pytest -q
+      - name: Verify both entrypoints and synthetic demonstrations
         run: |
           python examples/run_synthetic_demo.py
-          python vec_trap_check.py --help
+          python examples/run_contract_demo.py
+          omics-preflight --version
+          vec-trap-check --help

@@ -1,0 +1,96 @@
+{
+  "purpose": "whole-source clean-data sanity and scale smoke; no natural-failure rate estimate",
+  "sources": {
+    "pbmc3k": {
+      "page": "https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0",
+      "license": "CC BY 4.0",
+      "files": [
+        [
+          "pbmc3k.tar.gz",
+          "https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+          "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5"
+        ]
+      ]
+    },
+    "visium_mouse_anterior": {
+      "page": "https://www.10xgenomics.com/datasets/mouse-brain-serial-section-1-sagittal-anterior-1-standard-1-0-0",
+      "license": "CC BY 4.0",
+      "files": [
+        [
+          "visium_matrix.h5",
+          "https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Anterior/V1_Mouse_Brain_Sagittal_Anterior_filtered_feature_bc_matrix.h5",
+          "c0ed26ce191a31a49ad97fc92c84814b90c2354d838a56b6c9e4c0f35bbf9f6a"
+        ],
+        [
+          "visium_spatial.tar.gz",
+          "https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Anterior/V1_Mouse_Brain_Sagittal_Anterior_spatial.tar.gz",
+          "4af3314aa0a6a73c9d2ac40760e792660bc75f6122c1a83e6fb52cb646f23e27"
+        ]
+      ]
+    }
+  },
+  "runs": [
+    {
+      "source": "pbmc3k",
+      "shape": [
+        2700,
+        32738
+      ],
+      "stored_values": 2286884,
+      "h5ad_bytes": 29222588,
+      "methods": {
+        "anndata_parse": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 93.60061999996105
+        },
+        "format_proxy": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 118.09602799985441
+        },
+        "count_aware_proxy": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 144.4880019998891
+        },
+        "full_preflight": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 219.5170270001654
+        }
+      }
+    },
+    {
+      "source": "visium_mouse_anterior",
+      "shape": [
+        2696,
+        31053
+      ],
+      "stored_values": 15319170,
+      "h5ad_bytes": 124630156,
+      "methods": {
+        "anndata_parse": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 44.99706599995079
+        },
+        "format_proxy": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 135.66150900010143
+        },
+        "count_aware_proxy": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 135.72891800004072
+        },
+        "full_preflight": {
+          "status": "PASS",
+          "codes": [],
+          "elapsed_ms": 574.852238999938
+        }
+      }
+    }
+  ]
+}

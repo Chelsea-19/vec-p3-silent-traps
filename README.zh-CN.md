@@ -1,51 +1,45 @@
-# VEC 决赛静默掉分陷阱自检工具 (`vec-p3-silent-traps`)
+# Omics Preflight：单细胞与空间组学评测的提交前可靠性检查
 
-**[English Documentation →](./README.md)**
+[English](README.md) · MIT 许可 · 不修改输入文件
 
-面向 **Virtual Embryo Challenge (NeurIPS 2026)** 的只读、低内存（`<200 MB` RAM）提交前诊断工具与合成数据复现实验。
+现有 VEC 诊断项目的通用升级。文件可以被正常打开，但仍可能存在稀疏存储损坏、数据表示和声明不一致、坐标与行身份错配、产物哈希变化等问题。新工具只检查数据契约和文件完整性；不预测生物功能、不优化模型、不执行赛事提交。
 
-在 **P3 决赛阶段**，每个测试子榜在整个决赛期**仅有 2 次正式计分机会（不按天重置）**。官网免费的 Format Check 仅检查矩阵维度、基因顺序和非负性，但不会提示以下**四类通过格式检查却会直接损失 10–30 分（或触发细胞数超限退回）的静默陷阱**。
-
-![vec-p3-silent-traps 诊断架构图](./docs/assets/architecture.svg)
-
----
-
-## 覆盖的四类真实掉分陷阱
-
-### 1. 冰冻切片 Z 轴顺序截断陷阱（`T2 / T3` 3D MERFISH `occupancy_dice` 暴跌至 ~2 分）
-- **成因**：官方 3D MERFISH `.h5ad` 文件中的细胞按物理切片（`z` 轴）顺序排列（行索引滞后一阶自相关 `|r| > 0.90`）。如果在代码中写了 `adata[:k]`，或者先 `idx = np.sort(rng.choice(...))` 再取 `X[idx[:8000]]` 拟合 PCA / OT，就会把胚胎或心脏沿前后轴切掉一半！
-- **隐蔽性**：此时单细胞表达分布（`MMD`）、差异表达方向（`DCS`）甚至点对距离分布（`d2_shape`）仍能得 `70+` 分，唯独 $16^3$ 规范体素网格上的 **`occupancy_dice` 会崩盘到 `2~10` 分**！此外，当第 2、3 主奇异值接近相等（`s2 ≈ s3`）时，仅靠 4 种符号翻转的 PCA 对齐会发生主轴置换，需使用 24 种右手系八面体正交旋转（`det=+1`）配准。
-- **自动检测**：检测行索引空间自相关、平面坍缩、主轴近似简并，并计算与参考阶段的规范 $16^3$ `occupancy_dice`。
-
-### 2. 跨阶段解剖视野（FOV）稀释与腔内红细胞（`Blood`）跨模态偏移（`T1 & T2 Heart`）
-- **成因**：
-  1. **游离单细胞 vs 空间切片的红细胞差异**：解离式 scRNA-seq（`T1`）会捕获心腔内大量游离红细胞（`Hba-a1 / Hbb-bh1`，在 E10.5 高达 `~15.3%`），而冰冻切片洗涤后的 3D MERFISH（`T2`）几乎不含腔内红细胞（`~0%`）。不剔除红细胞直接做跨模态迁移会严重扭曲伪批量方向。
-  2. **胸腔/咽弓视野扩张稀释**：当相邻时间点切片视野纳入更多咽弓间充质或肝原基时，心肌细胞占比表面下降（如 `30% -> 15%`），直接线性外推会导致 `Myh6 / Tnnt2` 等核心心肌基因变化方向反号。
-- **自动检测**：对比预测文件与参考文件的红细胞、核心心肌、心外膜/血管及咽弓/肝原基标志基因模块均值，提前预警稀释反号。
-
-### 3. Task 3 `severity_slope` 的 $R^2 \le 0.01$ 断崖惩罚（占 T3 总分 25%）
-- **成因**：在官方评分器中，若预测变化与真实敲除效应在显著差异基因上的线性回归斜率 $\beta \le 0$、标准差之比 $<0.01$ 或 **$R^2 \le 0.01$**，`severity_slope` 会直接硬截断为 `-6.9078`（即 **50.0 地板分**）；而一旦突破该阈值且 $\beta \approx 1$，单项得分可跳升至 `90+`。
-- **自动检测**：在本地验证集（如 `Mab21l2` 或解锁的 `Gata4`）上精确输出 `beta`、`r2_on_de_genes` 与断崖安全裕度。
-
-### 4. P3 细胞数上限核查、重复 3D 坐标与 `expm1(X)=10,000` 库大小漂移
-- 自动核对各榜最新细胞数上下限（例如 `T2:heart:test_extrap` 上限为 **`25,179`**；评分器内部仅抽样 `1,500–2,000` 细胞，超限文件只会被拒收）、3D 重复坐标（破坏 15-NN `neighborhood_mmd`）以及 `expm1(X)` 线性总和漂移（`p=0.5` 的 `variogram` 误差随尺度直接放大）。
-
----
-
-## 快速使用
+## 安装与使用
 
 ```bash
-git clone https://github.com/Chelsea-19/vec-p3-silent-traps.git
-cd vec-p3-silent-traps
-pip install -r requirements.txt
-
-# 1. 运行纯合成数据演示与单元测试（无需下载任何比赛数据）
-python examples/run_synthetic_demo.py
-pytest -q
-
-# 2. 在正式提交前对你的候选 .h5ad 做只读体检
-python vec_trap_check.py your_prediction.h5ad --board T2:heart:test_extrap --ref E10.5.h5ad
+pip install .
+omics-preflight check sample.h5ad
+python examples/run_contract_demo.py
 ```
 
-## 合规声明
-本仓库仅包含纯合成演示代码与数学检查器，**不包含任何比赛原始或衍生生物数据**，完全离线只读运行。MIT 开源许可。
+需要对某个固定参考样本建立严格契约时：
+
+```bash
+omics-preflight freeze trusted.h5ad --domain counts --nonempty-rows --bind-observations --spatial-key spatial --dimensions 2 --unique-coordinates --bind-coordinates --output contract.json
+omics-preflight check candidate.h5ad --contract contract.json
+```
+
+原始计数非负且为整数、坐标唯一、固定观测顺序和固定坐标等条件必须由使用者明确声明；生成式或不同样本的输出通常不能默认要求这些条件。默认模式不把经过变换的组学矩阵误判成非法计数。详细规则见 [契约文档](docs/CONTRACTS.md)。
+
+```bash
+omics-preflight manifest output predictions.h5ad receipt.json --output frozen-files.json
+omics-preflight verify output frozen-files.json
+```
+
+以 SHA-256 检验冻结产物是否缺失或变化；这不等同于科研结论验证。旧的 `vec_trap_check.py` CLI 与回归测试仍保留，但旧的竞赛专用启发式不能解释为已验证的分数收益。
+
+## 初步证据
+
+合成输入与两套独立 CC BY 4.0 公开源数据（PBMC 单细胞和 Visium 小鼠脑）共构建168个人为故障、54个合法对照。完整工具检出168/168故障、0/54误报；含计数整数检查的结构代理检出90/168。只计算两个公开源的子集时，完整工具检出108/108，误报0/36；两套未注入错误的完整公开源矩阵也通过检查。
+
+这表明工具对**预先声明的机械故障类别**具有增量价值。它不表示自然故障中的真实检出率，也不是与官方在线校验器的直接头对头实验。VCC CLI 已包含原始计数检查等规则；我们没有将这些规则包装成创新。见 [完整验证](docs/VALIDATION_REPORT.md)、[固定实验方案](benchmarks/PROTOCOL.md) 与 [可复算 JSON](benchmarks/results_v0.2.0.json)。
+
+```bash
+pip install ".[benchmark]"
+python benchmarks/run_benchmark.py --public-data benchmark_cache/inputs --download --out benchmark_cache/results.json
+python benchmarks/full_source_smoke.py --public-data benchmark_cache/inputs --out benchmark_cache/full_source.json
+```
+
+不随仓库分发实验数据或竞赛数据，公开源由用户自行下载并自动核验哈希。后续需要用不同来源的真实故障或外部用户复现评估价值，再决定软件论文。
+
+另进行了真实 VCC CLI 0.3.0 离线 dry-run（完全虚构输入，不连接服务器）：3 个数值错误被双方发现；空行、坐标重复/错配、观察轴重排被通用工具额外发现。后四项只在显式契约下有意义，不代表 VCC 官方校验存在缺陷。见[报告](docs/VALIDATION_REPORT.md#actual-vcc-cli-dry-run-complementary-contracts)。
